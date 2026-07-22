@@ -8,6 +8,8 @@ export default defineConfig(({ command }) => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "framer-motion": path.resolve(__dirname, "./src/mock-framer-motion.jsx"),
+      "motion/react": path.resolve(__dirname, "./src/mock-framer-motion.jsx")
     },
   },
   // GitHub Pages serves this repo under /DDC-Portfolio/

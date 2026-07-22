@@ -1,7 +1,4 @@
 import React, { useEffect } from "react";
-import { motion } from "framer-motion";
-import { MagicCard } from "../magicui/magic-card";
-import ShineBorder from "../magicui/shine-border";
 import { Mail, Phone, MapPin, Send, Github, Linkedin, MessageCircle } from "lucide-react";
 import confetti from "canvas-confetti";
 import VisitorCounter from "./VisitorCounter";
@@ -14,12 +11,6 @@ const Contact = () => {
         }
     }, []);
 
-    const handleSubmit = (event) => {
-        // The form submits to Web3Forms, so we don't need to prevent default unless we want to handle it via AJAX.
-        // For now, let's just trigger confetti on submit button click (which is handled by the button's onClick if we add it, or just let the form submit).
-        // We'll add a simple confetti effect on the button click.
-    };
-
     const triggerConfetti = () => {
         confetti({
             particleCount: 100,
@@ -31,30 +22,20 @@ const Contact = () => {
     return (
         <div className="min-h-screen pt-24 pb-12 px-4 md:px-8 max-w-7xl mx-auto flex flex-col items-center justify-center">
 
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="pt-2 text-center mb-16 space-y-4"
-            >
+            <div className="pt-2 text-center mb-16 space-y-4">
                 <h1 className="text-4xl md:text-6xl font-heading font-bold text-white">
                     Get in <span className="text-primary">Touch</span>
                 </h1>
                 <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                     Have a project in mind or just want to say hi? I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
                 </p>
-            </motion.div>
+            </div>
 
             <div className="grid md:grid-cols-2 gap-12 w-full">
 
                 {/* Contact Info */}
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    className="space-y-8"
-                >
-                    <MagicCard className="p-8 border border-white/10 bg-card/30 backdrop-blur-xl flex flex-col gap-6">
+                <div className="space-y-8">
+                    <div className="p-8 border border-white/10 bg-card/30 backdrop-blur-xl rounded-xl flex flex-col gap-6">
                         <h3 className="text-2xl font-bold text-white mb-4">Contact Information</h3>
 
                         <div className="space-y-6">
@@ -91,19 +72,12 @@ const Contact = () => {
                                 </a>
                             </div>
                         </div>
-                    </MagicCard>
-                </motion.div>
+                    </div>
+                </div>
 
                 {/* Contact Form */}
-                <motion.div
-                    initial={{ opacity: 0, x: 50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                >
-                    <ShineBorder
-                        className="w-full p-1 bg-card/30 rounded-2xl border-white/5"
-                        color={["#00f3ff", "#bc13fe", "#ff0055"]}
-                    >
+                <div>
+                    <div className="w-full p-1 bg-card/30 rounded-2xl border border-white/5">
                         <form
                             action="https://api.web3forms.com/submit"
                             method="POST"
@@ -155,8 +129,8 @@ const Contact = () => {
                             </button>
 
                         </form>
-                    </ShineBorder>
-                </motion.div>
+                    </div>
+                </div>
 
             </div>
             <div className="d-flex justify-content-center align-items-center">
@@ -169,4 +143,3 @@ const Contact = () => {
 };
 
 export default Contact;
-

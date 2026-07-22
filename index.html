@@ -83,6 +83,7 @@
   .n8n-chat-widget {
     font-family: 'Inter', sans-serif !important;
     letter-spacing: 0.5px;
+    z-index: 99999 !important;
   }
 
   /* 2. Chat Window: Scanlines & Holographic Glow */
@@ -173,7 +174,10 @@
 </style>
 
 <body>
-  <div id="root"></div>
+  <div id="root"></div>
+  <!-- Chatbot Container -->
+  <div id="n8n-chat" style="position: fixed; bottom: 20px; right: 20px; z-index: 99999;"></div>
+
 
   <!-- n8n Chat Script -->
 </body>

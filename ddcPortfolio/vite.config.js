@@ -12,8 +12,7 @@ export default defineConfig(({ command }) => ({
       "motion/react": path.resolve(__dirname, "./src/mock-framer-motion.jsx")
     },
   },
-  // GitHub Pages serves this repo under /DDC-Portfolio/
-  // Keep dev at / to avoid breaking local `vite`.
-  base: command === 'build' ? '/DDC-Portfolio/' : '/',
+  // Custom domain used (CNAME), so the base path must be root.
+  base: '/',
   assetsInclude: ['**/*.docx', '**/*.pdf'],
 }))

@@ -143,7 +143,14 @@ const Aboutme = () => {
             tags: ["AI", "LLM", "Automation", "Skill Analysis", "Prompt Engineering", "Python Fast-API"],
             link: "https://skill-match-ai.netlify.app/",
             image: skillmatchImg
-        }
+        },
+        {
+            title: "Login-Sports-Academy",
+            desc: "A comprehensive, full-stack management portal and customer website designed for Login Sports Academy (Salem, Tamil Nadu).",
+            tags: ["React", "API Integration", "N8N", "Responsive UI", "Authentication", "Full-Stack"],
+            link: "https://ddcweather.netlify.app/",
+            image: weatherImg
+        },
     ];
 
     return (
@@ -230,33 +237,33 @@ const Aboutme = () => {
 
                     <div className="relative w-full max-w-4xl mx-auto">
                         <DepthCarousel
-                            cardWidth={isMobile ? 350 : 340}
-                            cardHeight={isMobile ? 450 : 340}
+                            cardWidth={isMobile ? 330 : 340}
+                            cardHeight={isMobile ? 520 : 340}
                             radius={30}
-                            depth={isMobile ? 50 : 180}
-                            spread={isMobile ? 40 : 60}
-                            tilt={isMobile ? 8 : 15}
-                            visibleCards={isMobile ? 2 : 3}
+                            depth={isMobile ? 30 : 180}
+                            spread={isMobile ? 20 : 60}
+                            tilt={isMobile ? 4 : 15}
+                            visibleCards={isMobile ? 1 : 3}
                             autoplay={true}
                             loop={true}
                             items={skills.map((skillGroup, index) => ({
                                 content: (
                                     <div
                                         key={index}
-                                        className="w-full h-full p-8 border border-white/10 bg-card/60 backdrop-blur-xl flex flex-col gap-4 rounded-2xl shadow-lg select-text cursor-default"
+                                        className="w-full h-full p-6 md:p-8 border border-white/10 bg-card/60 backdrop-blur-xl flex flex-col gap-4 rounded-2xl shadow-lg select-text cursor-default"
                                     >
-                                        <div className="flex items-center gap-4 mb-2">
+                                        <div className="flex items-center gap-3 mb-2">
                                             <div className="p-3 bg-white/5 rounded-xl border border-white/10 shadow-inner">
                                                 {skillGroup.icon}
                                             </div>
-                                            <h3 className="text-xl font-bold text-white tracking-tight">{skillGroup.category}</h3>
+                                            <h3 className="text-lg md:text-xl font-bold text-white tracking-tight">{skillGroup.category}</h3>
                                         </div>
 
-                                        <div className="flex flex-wrap gap-2 overflow-y-auto max-h-[350px] pr-1">
+                                        <div className="flex flex-wrap gap-2 overflow-y-auto max-h-[420px] pr-1">
                                             {skillGroup.items.map((item, i) => (
                                                 <span
                                                     key={i}
-                                                    className="px-3 py-1.5 bg-white/5 rounded-lg text-xs text-muted-foreground border border-white/10 hover:border-primary/50 hover:text-white transition-all duration-300"
+                                                    className="px-3 py-2 bg-white/5 rounded-lg text-sm md:text-xs text-muted-foreground border border-white/10 hover:border-primary/50 hover:text-white transition-all duration-300"
                                                 >
                                                     {item}
                                                 </span>

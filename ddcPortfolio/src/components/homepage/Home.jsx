@@ -1,8 +1,8 @@
 import React from "react";
 import Hero3D from "./Hero3D";
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import confetti from "canvas-confetti";
+import Typewriter from "typewriter-effect";
 
 const Home = () => {
   const handleConfetti = () => {
@@ -33,9 +33,29 @@ const Home = () => {
             <span className="absolute top-0 left-0 -z-10 w-full h-full text-accent opacity-0 group-hover:opacity-100 animate-pulse">DEEPAKKUMAR</span>
           </h1>
 
-          <div className="overflow-hidden mb-8">
-            <span className="text-3xl md:text-5xl font-bold text-secondary">
-              Full-Stack Developer
+          {/* Multi-Role Typewriter Spinner */}
+          <div className="overflow-hidden mb-8 flex items-center justify-center gap-2">
+            <span className="text-2xl md:text-4xl font-bold text-secondary" style={{ textShadow: "0 0 20px rgba(6,182,212,0.5)" }}>
+              <Typewriter
+                options={{
+                  strings: [
+                    "AI Engineer",
+                    "Full-Stack Developer",
+                    "Automation Architect",
+                    "MERN Stack Developer",
+                    "RAG Pipeline Builder",
+                    "n8n Workflow Expert",
+                    "AI Agent Developer",
+                    "React.js Developer",
+                    "Chatbot Engineer",
+                  ],
+                  autoStart: true,
+                  loop: true,
+                  delay: 60,
+                  deleteSpeed: 30,
+                  cursor: "|",
+                }}
+              />
             </span>
           </div>
 
@@ -79,3 +99,5 @@ const Home = () => {
 };
 
 export default Home;
+
+

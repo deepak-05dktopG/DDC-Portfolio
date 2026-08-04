@@ -1,7 +1,17 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 const Layout = ({ children }) => {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const media = window.matchMedia('(max-width: 768px)');
+        setIsMobile(media.matches);
+        const listener = (e) => setIsMobile(e.matches);
+        media.addEventListener('change', listener);
+        return () => media.removeEventListener('change', listener);
+    }, []);
+
     return (
         <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
             {/* Background Elements */}
@@ -14,7 +24,7 @@ const Layout = ({ children }) => {
 
                 {/* Animated Blobs */}
                 <motion.div
-                    animate={{
+                    animate={isMobile ? {} : {
                         scale: [1, 1.2, 1],
                         opacity: [0.3, 0.5, 0.3],
                     }}
@@ -26,7 +36,7 @@ const Layout = ({ children }) => {
                     className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2"
                 />
                 <motion.div
-                    animate={{
+                    animate={isMobile ? {} : {
                         scale: [1, 1.1, 1],
                         opacity: [0.2, 0.4, 0.2],
                     }}

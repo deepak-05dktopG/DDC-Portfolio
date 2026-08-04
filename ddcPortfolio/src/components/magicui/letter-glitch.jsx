@@ -50,9 +50,11 @@ export default function LetterGlitch({
     if (!ctx) return;
 
     const prefersReduced =
-      typeof window !== "undefined" &&
+      (typeof window !== "undefined" &&
       window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      (typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 768px)").matches);
 
     let width = 0;
     let height = 0;

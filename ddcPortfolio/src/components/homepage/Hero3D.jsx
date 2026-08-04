@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Sphere, MeshDistortMaterial, Stars } from '@react-three/drei';
 
@@ -38,6 +38,26 @@ const AnimatedSphere = () => {
 };
 
 const Hero3D = () => {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const media = window.matchMedia('(max-width: 768px)');
+        setIsMobile(media.matches);
+        const listener = (e) => setIsMobile(e.matches);
+        media.addEventListener('change', listener);
+        return () => media.removeEventListener('change', listener);
+    }, []);
+
+    if (isMobile) {
+        return (
+            <div className="h-[100vh] w-full absolute top-0 left-0 -z-10 bg-black opacity-80">
+                {/* A light background radial glow on mobile as a fallback */}
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,243,255,0.15)_0%,transparent_70%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(188,19,254,0.1)_0%,transparent_60%)]" />
+            </div>
+        );
+    }
+
     return (
         <div className="h-[100vh] w-full absolute top-0 left-0 -z-10 opacity-80">
             <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>

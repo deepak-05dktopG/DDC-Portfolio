@@ -6,169 +6,13 @@
   <link rel="icon" type="image/png" href="/src/images/Profile pHoto.jpg" sizes="32x32" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>DDC Tech | AI & Full-Stack Developer</title>
+  <title>DDC Tech | AI &amp; Full-Stack Developer</title>
   <meta name="description"
-    content="Portfolio of Deepak Kumar - AI & Full-Stack Developer specializing in MERN stack, AI Agents, and Chatbot Engineering." />
+    content="Portfolio of Deepak Kumar - AI &amp; Full-Stack Developer specializing in MERN stack, AI Agents, and Chatbot Engineering." />
+
+  <!-- Load n8n chat CSS explicitly so our overrides below can override it -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" />
 </head>
-<style>
-  :root {
-    --chat--color-primary: #00ffff;
-    /* Electric Cyan */
-    --chat--color-primary-shade-50: #00cccc;
-    --chat--color-primary-shade-100: #009999;
-    --chat--color-secondary: #d946ef;
-    /* Neon Purple */
-    --chat--color-secondary-shade-50: #c026d3;
-    --chat--color-white: #e2e8f0;
-    --chat--color-light: #f1f5f9;
-    --chat--color-light-shade-50: #cbd5e1;
-    --chat--color-light-shade-100: #94a3b8;
-    --chat--color-medium: #0f172a;
-    /* Dark Slate */
-    --chat--color-dark: #020617;
-    /* Deepest Void */
-    --chat--color-disabled: #475569;
-    --chat--color-typing: #94a3b8;
-
-    --chat--spacing: 1rem;
-    --chat--border-radius: 0px;
-    /* Angular cyberpunk look */
-    --chat--transition-duration: 0.2s;
-
-    --chat--window--width: 380px;
-    --chat--window--height: 600px;
-
-    /* Cyberpunk Background */
-    --chat--window--background: #020617;
-    --chat--header--background: #0f172a;
-
-    --chat--header-height: 70px;
-    --chat--header--padding: var(--chat--spacing);
-    --chat--header--color: var(--chat--color-primary);
-    --chat--header--border-top: 2px solid var(--chat--color-primary);
-    --chat--header--border-bottom: 2px solid var(--chat--color-primary);
-    --chat--heading--font-size: 1.6rem;
-    --chat--subtitle--font-size: 0.9rem;
-    --chat--subtitle--line-height: 1.4;
-
-    --chat--textarea--height: 60px;
-
-    --chat--message--font-size: 0.95rem;
-    --chat--message--padding: 0.8rem 1rem;
-    --chat--message--border-radius: 0px 12px 12px 12px;
-    /* Tech-like corners */
-    --chat--message-line-height: 1.5;
-
-    --chat--message--bot--background: rgba(15, 23, 42, 0.9);
-    --chat--message--bot--color: #00ffff;
-    --chat--message--bot--border: 1px solid rgba(0, 255, 255, 0.3);
-
-    --chat--message--user--background: rgba(217, 70, 239, 0.2);
-    --chat--message--user--color: #d946ef;
-    --chat--message--user--border: 1px solid #d946ef;
-    --chat--message--pre--background: rgba(0, 0, 0, 0.3);
-
-    --chat--toggle--background: rgba(2, 6, 23, 0.9);
-    --chat--toggle--hover--background: #0f172a;
-    --chat--toggle--active--background: #1e293b;
-    --chat--toggle--color: #00ffff;
-    --chat--toggle--size: 64px;
-  }
-
-  /* --- Advanced Cyberpunk Overrides --- */
-
-  /* 1. Fonts & Global Tech Feel */
-  .n8n-chat-widget {
-    font-family: 'Inter', sans-serif !important;
-    letter-spacing: 0.5px;
-  }
-
-  /* 2. Chat Window: Scanlines & Holographic Glow */
-  .n8n-chat-window {
-    border: 1px solid var(--chat--color-primary);
-    box-shadow:
-      0 0 15px rgba(0, 255, 255, 0.2),
-      inset 0 0 20px rgba(0, 255, 255, 0.05) !important;
-    background-image:
-      linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.95)),
-      repeating-linear-gradient(0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 255, 255, 0.03) 3px) !important;
-    backdrop-filter: blur(5px);
-    border-radius: 4px !important;
-    /* Slight rounding only */
-  }
-
-  /* 3. Header: The command center look */
-  .n8n-chat-header {
-    font-family: 'Orbitron', sans-serif !important;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    background:
-      linear-gradient(90deg, transparent 0%, rgba(0, 255, 255, 0.1) 50%, transparent 100%),
-      var(--chat--color-medium) !important;
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
-    clip-path: polygon(0 0,
-        100% 0,
-        100% 85%,
-        95% 100%,
-        5% 100%,
-        0 85%);
-    /* Angular bottom cut */
-    margin-bottom: 10px;
-  }
-
-  /* 4. Messages: Data logs */
-  .n8n-chat-message-bot {
-    font-family: 'Share Tech Mono', 'Courier New', monospace !important;
-    border-left: 3px solid var(--chat--color-primary) !important;
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
-  }
-
-  .n8n-chat-message-user {
-    font-family: 'Inter', sans-serif !important;
-    border-right: 3px solid var(--chat--color-secondary) !important;
-    border-radius: 12px 12px 0px 12px !important;
-    text-align: right;
-  }
-
-  /* 5. Input Area: Terminal input */
-  .n8n-chat-input {
-    border: 1px solid var(--chat--color-disabled) !important;
-    background: rgba(0, 0, 0, 0.3) !important;
-    font-family: 'Orbitron', sans-serif !important;
-    color: var(--chat--color-primary) !important;
-  }
-
-  .n8n-chat-input:focus {
-    border-color: var(--chat--color-primary) !important;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2) !important;
-  }
-
-  /* 6. Toggle Button: The Reactor Core */
-  .n8n-chat-toggle {
-    border: 2px solid var(--chat--color-primary) !important;
-    box-shadow: 0 0 15px var(--chat--color-primary), inset 0 0 10px var(--chat--color-primary);
-    animation: pulse-glow 3s infinite ease-in-out;
-    border-radius: 50% !important;
-    /* Keep it round for the reactor core look */
-  }
-
-  @keyframes pulse-glow {
-    0% {
-      box-shadow: 0 0 10px var(--chat--color-primary);
-    }
-
-    50% {
-      box-shadow: 0 0 25px var(--chat--color-primary), 0 0 40px var(--chat--color-primary-shade-50);
-    }
-
-    100% {
-      box-shadow: 0 0 10px var(--chat--color-primary);
-    }
-  }
-</style>
 
 <body>
   <div id="root"></div>
@@ -186,7 +30,6 @@
           "Content-Type": "application/json",
         },
       },
-      target: "#n8n-chat",
       mode: "window",
       chatInputKey: "chatInput",
       chatSessionKey: "sessionId",
@@ -198,19 +41,205 @@
       showWelcomeScreen: false,
       defaultLanguage: "en",
       initialMessages: [
-        "Hey! 👋",
+        "Hey! 👋 I'm Deepak's AI assistant. Ask me anything about his work!",
       ],
       i18n: {
         en: {
-          title: "Hey there! 👋",
-          subtitle: "Got questions? I’m happy to chat 🙂",
+          title: "DDC Assistant 🤖",
+          subtitle: "Ask me about Deepak's projects & skills",
           footer: "",
-          getStarted: "Say Hello",
-          inputPlaceholder: "Type something here...",
+          getStarted: "Start Chat",
+          inputPlaceholder: "Ask me anything...",
         },
       },
     });
   </script>
+
+  <!-- ===== Chatbot Premium Style Overrides — loaded LAST so they win ===== -->
+  <style>
+    /* ── Core CSS variable overrides using real n8n double-dash naming ── */
+    :root {
+      --chat--color--primary: #7c3aed;
+      /* violet-600 */
+      --chat--color--primary-shade-50: #6d28d9;
+      /* violet-700 */
+      --chat--color--primary--shade-100: #5b21b6;
+      --chat--color--secondary: #06b6d4;
+      /* cyan-500 */
+      --chat--color-secondary-shade-50: #0891b2;
+      --chat--color-white: #ffffff;
+      --chat--color-light: #0f0f1a;
+      --chat--color-light-shade-50: #1a1a2e;
+      --chat--color-light-shade-100: #2d2d4a;
+      --chat--color-medium: #252540;
+      --chat--color-dark: #07070f;
+      --chat--color-disabled: #3a3a5c;
+      --chat--color-typing: rgba(124, 58, 237, 0.6);
+
+      --chat--spacing: 1rem;
+      --chat--border-radius: 1rem;
+      --chat--transition-duration: 0.2s;
+      --chat--font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+
+      --chat--window--width: 380px;
+      --chat--window--height: 560px;
+      --chat--window--border: 1px solid rgba(124, 58, 237, 0.25);
+      --chat--window--border-radius: 20px;
+
+      --chat--header--background: #0f0f1a;
+      --chat--header--color: #ffffff;
+      --chat--header--border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+      --chat--heading--font-size: 1rem;
+      --chat--subtitle--font-size: 0.78rem;
+
+      --chat--message--font-size: 0.875rem;
+      --chat--message--border-radius: 1rem;
+      --chat--message-line-height: 1.5;
+
+      --chat--message--bot--background: #1a1a2e;
+      --chat--message--bot--color: #e2e8f0;
+      --chat--message--bot--border: 1px solid rgba(255, 255, 255, 0.06);
+
+      --chat--message--user--background: #7c3aed;
+      --chat--message--user--color: #ffffff;
+      --chat--message--user--border: none;
+
+      --chat--body--background: #0f0f1a;
+      --chat--footer--background: #0f0f1a;
+      --chat--footer--border-top: 1px solid rgba(124, 58, 237, 0.15);
+
+      --chat--input--background: #1a1a2e;
+      --chat--input--text-color: #ffffff;
+      --chat--input--border: 1px solid rgba(124, 58, 237, 0.3);
+      --chat--input--border-active: 1px solid rgba(124, 58, 237, 0.7);
+      --chat--input--border-radius: 12px;
+      --chat--input--container--background: #0f0f1a;
+      --chat--input--container--border: 1px solid rgba(124, 58, 237, 0.2);
+      --chat--input--container--border-radius: 0 0 20px 20px;
+      --chat--input--container--padding: 0.75rem;
+      --chat--input--send--button--background: #7c3aed;
+      --chat--input--send--button--color: #ffffff;
+      --chat--input--send--button--background-hover: #6d28d9;
+      --chat--input--send--button--color-hover: #ffffff;
+
+      --chat--toggle--background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+      --chat--toggle--hover--background: linear-gradient(135deg, #6d28d9 0%, #0891b2 100%);
+      --chat--toggle--active--background: #0f0f1a;
+      --chat--toggle--color: #ffffff;
+      --chat--toggle--size: 60px;
+      --chat--toggle--border-radius: 50%;
+
+      --chat--button--background--primary: #7c3aed;
+      --chat--button--color--primary: #ffffff;
+      --chat--button--background--primary--hover: #6d28d9;
+      --chat--button--color--primary--hover: #ffffff;
+    }
+
+    /* ── Window glass container ── */
+    .n8n-chat .chat-window {
+      border-radius: 20px !important;
+      border: 1px solid rgba(124, 58, 237, 0.25) !important;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(124, 58, 237, 0.1) !important;
+      backdrop-filter: blur(20px) !important;
+      font-family: var(--chat--font-family) !important;
+      overflow: hidden !important;
+    }
+
+    /* ── Header ── */
+    .n8n-chat .chat-window-header {
+      background: #0f0f1a !important;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.2) !important;
+      padding: 1rem 1.25rem !important;
+    }
+
+    .n8n-chat .chat-window-header .chat-window-title {
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      color: #ffffff !important;
+    }
+
+    .n8n-chat .chat-window-header .chat-window-subtitle {
+      font-size: 0.75rem !important;
+      color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    /* ── Messages area ── */
+    .n8n-chat .chat-messages-list {
+      background: #0f0f1a !important;
+    }
+
+    /* ── Bot message ── */
+    .n8n-chat .chat-message.chat-message-from-bot .chat-message-bubble {
+      background: #1a1a2e !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-radius: 4px 16px 16px 16px !important;
+      font-family: var(--chat--font-family) !important;
+    }
+
+    /* ── User message ── */
+    .n8n-chat .chat-message.chat-message-from-user .chat-message-bubble {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%) !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 16px 4px 16px 16px !important;
+      font-family: var(--chat--font-family) !important;
+    }
+
+    /* ── Input footer ── */
+    .n8n-chat .chat-input {
+      background: #0f0f1a !important;
+      border-top: 1px solid rgba(124, 58, 237, 0.15) !important;
+      padding: 0.75rem !important;
+    }
+
+    .n8n-chat .chat-input .chat-input-wrapper {
+      background: #1a1a2e !important;
+      border: 1px solid rgba(124, 58, 237, 0.3) !important;
+      border-radius: 12px !important;
+    }
+
+    .n8n-chat .chat-input .chat-input-wrapper:focus-within {
+      border-color: rgba(124, 58, 237, 0.7) !important;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15) !important;
+    }
+
+    .n8n-chat .chat-input textarea {
+      background: transparent !important;
+      color: #ffffff !important;
+      font-family: var(--chat--font-family) !important;
+      font-size: 0.875rem !important;
+    }
+
+    .n8n-chat .chat-input textarea::placeholder {
+      color: rgba(255, 255, 255, 0.35) !important;
+    }
+
+    /* ── Send button ── */
+    .n8n-chat .chat-input .chat-input-send-button {
+      background: #7c3aed !important;
+      color: #ffffff !important;
+      border-radius: 8px !important;
+    }
+
+    .n8n-chat .chat-input .chat-input-send-button:hover {
+      background: #6d28d9 !important;
+    }
+
+    /* ── Toggle button ── */
+    .n8n-chat .chat-window-toggle {
+      background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%) !important;
+      border: none !important;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4) !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    .n8n-chat .chat-window-toggle:hover {
+      transform: scale(1.08) !important;
+      box-shadow: 0 6px 28px rgba(124, 58, 237, 0.6) !important;
+    }
+  </style>
+
 </body>
 
 </html>

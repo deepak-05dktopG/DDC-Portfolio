@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import Layout from './components/layout/Layout';
 import Navbar from './components/navbar/Navbar';
 import Home from './components/homepage/Home';
@@ -8,8 +7,6 @@ import Aboutme from './components/aboutpage/Aboutme';
 import Service from './components/servicepage/Service';
 import Contact from './components/contactpage/Contact';
 import './App.css';
-import AOS from 'aos';
-
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -19,16 +16,11 @@ function App() {
     const location = useLocation();
     React.useEffect(() => {
       window.scrollTo(0, 0);
-      setTimeout(() => {
-        AOS.refresh();
-      }, 100);
     }, [location]);
     return null;
   }
 
-
   useEffect(() => {
-    // Simulate loading time
     const timer = setTimeout(() => {
       setLoading(false);
     }, 2000);
@@ -56,14 +48,12 @@ function App() {
       <ScrollToTop />
       <Layout>
         <Navbar />
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<Aboutme />} />
-            <Route path="/service" element={<Service />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </AnimatePresence>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<Aboutme />} />
+          <Route path="/service" element={<Service />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </Layout>
     </>
   );

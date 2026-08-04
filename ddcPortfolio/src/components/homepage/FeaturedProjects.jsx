@@ -1,6 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
-import CircularGallery from "../ui/CircularGallery";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -48,11 +46,7 @@ const FeaturedProjects = () => {
     return (
         <section id="featured-projects" className="py-24 relative overflow-hidden bg-black z-10">
             <div className="max-w-7xl mx-auto px-4 mb-16 text-center relative z-20">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                >
+                <div>
                     <h2 className="text-xl md:text-3xl font-mono text-primary tracking-[0.3em] mb-4 uppercase">
                         Work // Portfolio
                     </h2>
@@ -60,35 +54,35 @@ const FeaturedProjects = () => {
                         Featured <span className="text-primary italic">Projects</span>
                     </h1>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        Explore a curated selection of my most impactful projects, blending cutting-edge 
-                        <span className="text-white"> Web Development</span> with 
+                        Explore a curated selection of my most impactful projects, blending cutting-edge
+                        <span className="text-white"> Web Development</span> with
                         <span className="text-white"> AI Intelligence</span>.
                     </p>
-                </motion.div>
+                </div>
             </div>
 
-            {/* Circular Gallery Container */}
-            <div className="relative w-full h-[600px] cursor-grab active:cursor-grabbing">
-                <CircularGallery 
-                    items={projects}
-                    bend={1.5}
-                    textColor="#ffffff"
-                    scrollSpeed={1.5}
-                    scrollEase={0.05}
-                />
+            {/* Project Grid */}
+            <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {projects.map((project, i) => (
+                    <a key={i} href={project.link} target="_blank" rel="noreferrer" className="group border border-white/10 rounded-xl overflow-hidden bg-white/5 hover:border-primary/50 transition-all duration-300">
+                        <div className="h-48 overflow-hidden">
+                            <img src={project.image} alt={project.text} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        </div>
+                        <div className="p-5">
+                            <h4 className="text-white font-bold mb-2">{project.text}</h4>
+                            <p className="text-muted-foreground text-sm">{project.desc}</p>
+                        </div>
+                    </a>
+                ))}
             </div>
 
             {/* Bottom Call to Action */}
             <div className="mt-16 text-center">
                 <Link to="/about">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="group flex items-center gap-2 mx-auto px-8 py-4 bg-white/5 border border-white/10 rounded-full text-white font-bold hover:bg-white/10 transition-all"
-                    >
+                    <button className="group flex items-center gap-2 mx-auto px-8 py-4 bg-white/5 border border-white/10 rounded-full text-white font-bold hover:bg-white/10 transition-all">
                         Explore All Projects
                         <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-                    </motion.button>
+                    </button>
                 </Link>
             </div>
 

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import BubbleMenu from "./BubbleMenu";
 
 function Navbar() {
@@ -38,10 +37,8 @@ function Navbar() {
                   <>
                     {link.name}
                     {isActive && (
-                      <motion.div
-                        layoutId="navbar-indicator"
+                      <div
                         className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary shadow-[0_0_10px_rgba(0,243,255,0.7)]"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
                   </>
@@ -61,15 +58,11 @@ function Navbar() {
       </div>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <BubbleMenu items={navLinks} onClose={() => setIsOpen(false)} />
-        )}
-      </AnimatePresence>
+      {isOpen && (
+        <BubbleMenu items={navLinks} onClose={() => setIsOpen(false)} />
+      )}
     </nav>
   );
 }
 
 export default Navbar;
-
-

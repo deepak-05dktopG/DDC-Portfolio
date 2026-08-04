@@ -1,7 +1,4 @@
 import React, { useEffect } from "react";
-import { motion } from "framer-motion";
-import { MagicCard } from "../magicui/magic-card";
-import ShineBorder from "../magicui/shine-border";
 import { Mail, Phone, MapPin, Send, Github, Linkedin, MessageCircle } from "lucide-react";
 import confetti from "canvas-confetti";
 import VisitorCounter from "./VisitorCounter";
@@ -29,32 +26,22 @@ const Contact = () => {
             <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-secondary/10 rounded-full blur-[160px] pointer-events-none" />
 
             <div className="max-w-6xl mx-auto w-full relative z-10 space-y-16">
-                
+
                 {/* Header Title */}
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center space-y-4 max-w-2xl mx-auto"
-                >
+                <div className="text-center space-y-4 max-w-2xl mx-auto">
                     <h1 className="text-4xl md:text-6xl font-heading font-extrabold tracking-tight">
                         Let's <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Connect</span>
                     </h1>
                     <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
                         Ready to automate your operations, build a premium web interface, or discuss creative ideas? Send me a line.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Content Grid */}
                 <div className="grid lg:grid-cols-12 gap-8 items-start">
-                    
+
                     {/* Contact details */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="lg:col-span-5 space-y-6"
-                    >
+                    <div className="lg:col-span-5 space-y-6">
                         <div className="p-6 md:p-8 rounded-2xl border border-white/10 bg-[#09091b]/50 backdrop-blur-xl space-y-6">
                             <div>
                                 <h3 className="text-xl font-bold text-white tracking-tight">Contact Information</h3>
@@ -105,19 +92,11 @@ const Contact = () => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* Contact Form */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="lg:col-span-7 w-full"
-                    >
-                        <ShineBorder
-                            className="w-full p-1 bg-[#09091b]/50 rounded-2xl border-white/5 overflow-hidden"
-                            color={["#00f3ff", "#bc13fe", "#ff0055"]}
-                        >
+                    <div className="lg:col-span-7 w-full">
+                        <div className="w-full p-1 bg-[#09091b]/50 rounded-2xl border border-white/5 overflow-hidden">
                             <form
                                 action="https://api.web3forms.com/submit"
                                 method="POST"
@@ -168,8 +147,8 @@ const Contact = () => {
                                     Send Message
                                 </button>
                             </form>
-                        </ShineBorder>
-                    </motion.div>
+                        </div>
+                    </div>
 
                 </div>
 
@@ -186,4 +165,3 @@ const Contact = () => {
 };
 
 export default Contact;
-

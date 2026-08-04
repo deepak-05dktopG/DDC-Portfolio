@@ -224,7 +224,7 @@ const Aboutme = () => {
                 </section>
 
                 {/* Skills Section */}
-                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-center mb- text-white">
+                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-center mb-8 text-white">
                         Technical <span className="text-secondary">Strengths</span>
                     </h2>
 
@@ -305,6 +305,7 @@ const Aboutme = () => {
                         </Link>
                     </div>
                 </section>
+
             </div>
         </div>
     );

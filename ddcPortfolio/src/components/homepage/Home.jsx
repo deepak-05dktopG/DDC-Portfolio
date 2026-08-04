@@ -1,7 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
-import WordRotate from "../magicui/word-rotate";
-import ShineBorder from "../magicui/shine-border";
 import Hero3D from "./Hero3D";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -24,12 +21,7 @@ const Home = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto space-y-8">
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div>
           <h2 className="text-xl md:text-5xl font-mono text-primary tracking-widest mb-4">
             SYSTEM ONLINE // WELCOME USER
           </h2>
@@ -41,16 +33,10 @@ const Home = () => {
             <span className="absolute top-0 left-0 -z-10 w-full h-full text-accent opacity-0 group-hover:opacity-100 animate-pulse">DEEPAKKUMAR</span>
           </h1>
 
-          <div className=" overflow-hidden mb-8">
-            <WordRotate
-              className="text-3xl md:text-5xl font-bold text-secondary"
-              words={[
-                "Full-Stack Developer",
-                "AI Enthusiast",
-                "Agentic Workflow Architect",
-                "MERN Stack Expert",
-              ]}
-            />
+          <div className="overflow-hidden mb-8">
+            <span className="text-3xl md:text-5xl font-bold text-secondary">
+              Full-Stack Developer
+            </span>
           </div>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed">
@@ -77,27 +63,17 @@ const Home = () => {
               </button>
             </Link>
           </div>
-        </motion.div>
-
+        </div>
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
-      >
+      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
         <Link to="/about">
           <div className="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center p-1">
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 1.5 }}
-              className="w-1 h-2 bg-primary rounded-full"
-            />
+            <div className="w-1 h-2 bg-primary rounded-full animate-bounce" />
           </div>
         </Link>
-      </motion.div>
+      </div>
     </div>
   );
 };

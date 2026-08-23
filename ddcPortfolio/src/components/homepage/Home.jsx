@@ -39,7 +39,7 @@ const Home = () => {
               <Typewriter
                 options={{
                   strings: [
-                    "AI Engineer",
+                    "AI Enthusiast",
                     "Full-Stack Developer",
                     "Automation Architect",
                     "MERN Stack Developer",

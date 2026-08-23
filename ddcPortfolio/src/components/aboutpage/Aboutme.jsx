@@ -13,6 +13,8 @@ import skillmatchImg from "../../images/project-skillmatch.png";
 
 const Aboutme = () => {
     const [isMobile, setIsMobile] = useState(false);
+    const [currentSkill, setCurrentSkill] = useState(0);
+
 
     useEffect(() => {
         const media = window.matchMedia('(max-width: 768px)');
@@ -108,6 +110,16 @@ const Aboutme = () => {
         }
     ];
 
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentSkill((prev) =>
+                prev === skills.length - 1 ? 0 : prev + 1
+            );
+        }, 3500);
+
+        return () => clearInterval(interval);
+    }, [skills.length]);
+    
     const projects = [
         {
             title: "Blufins Aquatic Solutions",
@@ -230,50 +242,239 @@ const Aboutme = () => {
                     </div>
                 </section>
 
-                {/* Skills Section */}
-                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-center mb-8 text-white">
-                        Technical <span className="text-secondary">Strengths</span>
-                    </h2>
+                <h2 className="text-3xl md:text-4xl font-heading font-bold text-center mb-8 text-white">
+                    Technical <span className="text-secondary">Strengths</span>
+                </h2>
 
-                    <div className="relative w-full max-w-4xl mx-auto">
-                        <DepthCarousel
-                            cardWidth={isMobile ? 380 : 340}
-                            cardHeight={isMobile ? 520 : 340}
-                            radius={30}
-                            depth={isMobile ? 30 : 180}
-                            spread={isMobile ? 20 : 60}
-                            tilt={isMobile ? 4 : 15}
-                            visibleCards={isMobile ? 3 : 3}
-                            autoplay={true}
-                            loop={true}
-                            items={skills.map((skillGroup, index) => ({
-                                content: (
+                <div
+                    className="relative w-full mx-auto"
+                    style={{
+                        maxWidth: "1000px",
+                        padding: isMobile ? "0 48px" : "0 65px",
+                    }}
+                >
+                    {/* Carousel */}
+                    <div
+                        style={{
+                            overflow: "hidden",
+                            borderRadius: "24px",
+                        }}
+                    >
+                        <div
+                            style={{
+                                display: "flex",
+                                transform: `translateX(-${currentSkill * 100}%)`,
+                                transition: "transform 500ms ease-in-out",
+                            }}
+                        >
+                            {skills.map((skillGroup, index) => (
+                                <div
+                                    key={index}
+                                    style={{
+                                        minWidth: "100%",
+                                        padding: isMobile ? "5px 0 15px" : "10px 15px 20px",
+                                        boxSizing: "border-box",
+                                    }}
+                                >
+                                    {/* Card */}
                                     <div
-                                        key={index}
-                                        className="w-full h-full p-6 md:p-8 border border-white/10 bg-card/60 backdrop-blur-xl flex flex-col gap-4 rounded-2xl shadow-lg select-text cursor-default"
+                                        style={{
+                                            minHeight: isMobile ? "500px" : "340px",
+                                            padding: isMobile ? "24px" : "32px",
+                                            borderRadius: "24px",
+                                            border: "1px solid rgba(255,255,255,0.1)",
+                                            background: "rgba(255,255,255,0.04)",
+                                            backdropFilter: "blur(18px)",
+                                            WebkitBackdropFilter: "blur(18px)",
+                                            boxShadow: "0 20px 60px rgba(0,0,0,0.25)",
+                                        }}
                                     >
-                                        <div className="flex items-center gap-3 mb-3">
-                                            <div className="p-3 bg-white/5 rounded-xl border border-white/10 shadow-inner">
+                                        {/* Header */}
+                                        <div
+                                            style={{
+                                                display: "flex",
+                                                alignItems: "center",
+                                                gap: "14px",
+                                                marginBottom: "24px",
+                                            }}
+                                        >
+                                            <div
+                                                style={{
+                                                    width: "52px",
+                                                    height: "52px",
+                                                    minWidth: "52px",
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    justifyContent: "center",
+                                                    borderRadius: "16px",
+                                                    background: "rgba(255,255,255,0.06)",
+                                                    border: "1px solid rgba(255,255,255,0.1)",
+                                                }}
+                                            >
                                                 {skillGroup.icon}
                                             </div>
-                                            <h3 className="text-2xl md:text-xl font-bold text-white tracking-tight">{skillGroup.category}</h3>
+
+                                            <h3
+                                                style={{
+                                                    margin: 0,
+                                                    color: "#fff",
+                                                    fontSize: isMobile ? "21px" : "24px",
+                                                    fontWeight: 700,
+                                                }}
+                                            >
+                                                {skillGroup.category}
+                                            </h3>
                                         </div>
 
-                                        <div className="flex flex-wrap gap-3 overflow-y-auto max-h-[420px] pr-1">
+                                        {/* Skills */}
+                                        <div
+                                            style={{
+                                                display: "flex",
+                                                flexWrap: "wrap",
+                                                gap: "10px",
+                                                maxHeight: isMobile ? "390px" : "240px",
+                                                overflowY: "auto",
+                                                paddingRight: "5px",
+                                            }}
+                                        >
                                             {skillGroup.items.map((item, i) => (
                                                 <span
                                                     key={i}
-                                                    className="px-4 py-2.5 bg-white/5 rounded-lg text-base md:text-xs text-muted-foreground border border-white/10 hover:border-primary/50 hover:text-white transition-all duration-300"
+                                                    style={{
+                                                        padding: "9px 14px",
+                                                        borderRadius: "10px",
+                                                        background: "rgba(255,255,255,0.05)",
+                                                        border: "1px solid rgba(255,255,255,0.1)",
+                                                        color: "rgba(255,255,255,0.7)",
+                                                        fontSize: isMobile ? "14px" : "13px",
+                                                        transition: "all 0.25s ease",
+                                                    }}
+                                                    onMouseEnter={(e) => {
+                                                        e.currentTarget.style.background =
+                                                            "rgba(255,255,255,0.1)";
+                                                        e.currentTarget.style.color = "#fff";
+                                                        e.currentTarget.style.borderColor =
+                                                            "rgba(255,255,255,0.3)";
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.currentTarget.style.background =
+                                                            "rgba(255,255,255,0.05)";
+                                                        e.currentTarget.style.color =
+                                                            "rgba(255,255,255,0.7)";
+                                                        e.currentTarget.style.borderColor =
+                                                            "rgba(255,255,255,0.1)";
+                                                    }}
                                                 >
                                                     {item}
                                                 </span>
                                             ))}
                                         </div>
                                     </div>
-                                )
-                            }))}
-                        />
+                                </div>
+                            ))}
+                        </div>
                     </div>
+
+                    {/* PREVIOUS BUTTON */}
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setCurrentSkill((prev) =>
+                                prev === 0 ? skills.length - 1 : prev - 1
+                            );
+                        }}
+                        style={{
+                            position: "absolute",
+                            left: isMobile ? "0" : "5px",
+                            top: "50%",
+                            transform: "translateY(-50%)",
+                            width: isMobile ? "40px" : "48px",
+                            height: isMobile ? "40px" : "48px",
+                            borderRadius: "50%",
+                            border: "1px solid rgba(255,255,255,0.15)",
+                            background: "rgba(255,255,255,0.06)",
+                            backdropFilter: "blur(12px)",
+                            WebkitBackdropFilter: "blur(12px)",
+                            color: "#fff",
+                            fontSize: "30px",
+                            lineHeight: "1",
+                            cursor: "pointer",
+                            zIndex: 10,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                        aria-label="Previous skill"
+                    >
+                        ‹
+                    </button>
+
+                    {/* NEXT BUTTON */}
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setCurrentSkill((prev) =>
+                                prev === skills.length - 1 ? 0 : prev + 1
+                            );
+                        }}
+                        style={{
+                            position: "absolute",
+                            right: isMobile ? "0" : "5px",
+                            top: "50%",
+                            transform: "translateY(-50%)",
+                            width: isMobile ? "40px" : "48px",
+                            height: isMobile ? "40px" : "48px",
+                            borderRadius: "50%",
+                            border: "1px solid rgba(255,255,255,0.15)",
+                            background: "rgba(255,255,255,0.06)",
+                            backdropFilter: "blur(12px)",
+                            WebkitBackdropFilter: "blur(12px)",
+                            color: "#fff",
+                            fontSize: "30px",
+                            lineHeight: "1",
+                            cursor: "pointer",
+                            zIndex: 10,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                        }}
+                        aria-label="Next skill"
+                    >
+                        ›
+                    </button>
+
+                    {/* DOTS */}
+                    <div
+                        style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            gap: "7px",
+                            marginTop: "10px",
+                        }}
+                    >
+                        {skills.map((_, index) => (
+                            <button
+                                key={index}
+                                onClick={() => setCurrentSkill(index)}
+                                style={{
+                                    width: currentSkill === index ? "24px" : "7px",
+                                    height: "7px",
+                                    padding: 0,
+                                    border: "none",
+                                    borderRadius: "20px",
+                                    background:
+                                        currentSkill === index
+                                            ? "#fff"
+                                            : "rgba(255,255,255,0.3)",
+                                    cursor: "pointer",
+                                    transition: "all 300ms ease",
+                                }}
+                                aria-label={`Go to slide ${index + 1}`}
+                            />
+                        ))}
+                    </div>
+                </div>
             </div>
 
             {/* Projects Section (Full Width) */}

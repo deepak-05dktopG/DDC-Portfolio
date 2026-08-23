@@ -119,11 +119,11 @@ const Aboutme = () => {
 
         return () => clearInterval(interval);
     }, [skills.length]);
-    
+
     const projects = [
         {
             title: "Blufins Aquatic Solutions",
-            desc: "A freelance MERN-based business website created for an aquatic solutions company, featuring product showcases, service listings, lead-capture forms, and a clean modern UI.",
+            desc: "A freelance MERN-based business website created for an aquatic solutions company, featuring product showcases, service listings, lead-capture forms, and a clean modern UI. ",
             tags: ["MERN", "Business Website", "Full-Stack", "Responsive UI"],
             link: "https://blufinsaquatics.netlify.app/",
             image: blufinsImg

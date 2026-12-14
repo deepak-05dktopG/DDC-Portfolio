@@ -89,16 +89,17 @@ const Aboutme = () => {
             items: [
                 "Git & GitHub",
                 "GitHub Actions (CI/CD)",
-                "Vercel",
-                "Netlify",
-                "Render",
-                "GCP",
-                "Cloud Hosting",
-            ]
-        },
-        {
-            category: "Tools & Productivity",
-            icon: <Wrench className="text-yellow-400" />,
+          {
+              category: "Databases & Storage",
+              icon: <Database className="text-blue-400" />,
+              items: [
+                  "MongoDB",
+                  "Mongoose ODM",
+                  "NoSQL Design",
+                  "Indexing & Query Optimization",
+                  "Vector Databases (Pinecone)",
+              ]
+          },
             items: [
                 "Postman",
                 "VS Code",

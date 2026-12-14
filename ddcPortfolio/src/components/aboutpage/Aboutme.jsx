@@ -80,6 +80,7 @@ const Aboutme = () => {
                 "NoSQL Design",
                 "Indexing & Query Optimization",
                 "Vector Databases (Pinecone)",
+                "ChromaDB",
             ]
         },
         {
